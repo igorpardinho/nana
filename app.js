@@ -1,8 +1,8 @@
 // ───── Personalize aqui ─────
 const TEXTOS = {
-  inicio:   ["Meu amor", "Tenho uma pergunta para te fazer. Toque na caixinha."],
-  pergunta: ["Quer se casar comigo?", "Com você eu quero todos os dias, os grandes e os comuns."],
-  sim:      ["Você disse sim!", "Eu te amo. Hoje e para o resto da vida."],
+  inicio:   ["Geovana, meu amor", "Tenho uma pergunta para te fazer. Toque na caixinha."],
+  pergunta: ["Geovana, quer se casar comigo?", "Com você eu quero todos os dias, os grandes e os comuns."],
+  sim:      ["Você disse sim!", "Eu te amo, Geovana. Hoje e para o resto da vida."],
   assinatura: "Igor",
 };
 const PROVOCACOES = [
