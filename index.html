@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Uma pergunta para você</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23e8365d' d='M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playball&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-fase="caixa">
+
+<!-- Cenário: pôr do sol no mar -->
+<svg class="cena" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="ceu" x2="0" y2="1"><stop stop-color="#4a1446"/><stop offset=".55" stop-color="#b02e5c"/><stop offset="1" stop-color="#ff9a6b"/></linearGradient>
+    <linearGradient id="noite" x2="0" y2="1"><stop stop-color="#160a2b"/><stop offset="1" stop-color="#6b2058"/></linearGradient>
+    <linearGradient id="mar" x2="0" y2="1"><stop stop-color="#a5305f"/><stop offset="1" stop-color="#350f3c"/></linearGradient>
+    <linearGradient id="sol" x2="0" y2="1"><stop stop-color="#ffe2a0"/><stop offset="1" stop-color="#ff8a62"/></linearGradient>
+  </defs>
+  <rect width="1200" height="640" fill="url(#ceu)"/>
+  <rect class="noite" width="1200" height="640" fill="url(#noite)"/>
+  <g class="estrelas" id="estrelas" fill="#fff"></g>
+  <circle class="sol" cx="600" cy="590" r="150" fill="url(#sol)"/>
+  <g fill="#d4506b" opacity=".55">
+    <path d="M-20 470q60-46 120-14 50-52 120-8 70-14 100 22z"/>
+    <path d="M850 420q50-40 110-12 60-44 120 0 70-10 140 12z"/>
+  </g>
+  <path d="M0 640V596q120-52 250-22 90-34 190 66zM1200 640V570q-130-40-230 14-80 6-140 56z" fill="#6d1f52"/>
+  <rect y="636" width="1200" height="264" fill="url(#mar)"/>
+  <g class="brilho" fill="#ffc58c">
+    <rect x="470" y="648" width="260" height="6" rx="3"/><rect x="510" y="672" width="190" height="6" rx="3"/>
+    <rect x="450" y="700" width="280" height="7" rx="3"/><rect x="520" y="732" width="200" height="7" rx="3"/>
+    <rect x="480" y="768" width="230" height="8" rx="4"/><rect x="540" y="810" width="150" height="8" rx="4"/>
+  </g>
+</svg>
+<div class="petalas" id="petalas" aria-hidden="true"></div>
+
+<main>
+  <header aria-live="polite">
+    <h1 id="titulo"></h1>
+    <p id="texto"></p>
+  </header>
+
+  <button class="caixinha" id="caixinha" aria-label="Abrir a caixinha">
+    <svg viewBox="0 0 300 290" aria-hidden="true">
+      <ellipse cx="150" cy="272" rx="125" ry="13" fill="#2a0b2f" opacity=".5"/>
+      <g class="tampa-aberta">
+        <path d="M46 150 62 32q2-14 16-14h144q14 0 16 14l16 118z" fill="#8c1336"/>
+        <path d="M64 146 77 42q1-8 9-8h128q8 0 9 8l13 104z" fill="#fff0e6"/>
+        <path d="M64 146 77 42q1-8 9-8h24L98 146z" fill="#f0cfc6"/>
+      </g>
+      <g class="anel">
+        <circle cx="150" cy="128" r="39" fill="none" stroke="#a9702a" stroke-width="12"/>
+        <circle cx="150" cy="128" r="39" fill="none" stroke="#f5c669" stroke-width="8"/>
+        <path d="M118 112a36 36 0 0 1 22-20" fill="none" stroke="#fff3cd" stroke-width="4" stroke-linecap="round"/>
+        <path d="M137 88h26l-4 10h-18z" fill="#c98a37"/>
+        <path d="M122 62l13-15h30l13 15-28 32z" fill="#dff5ff"/>
+        <path d="M122 62h56l-28 32z" fill="#a9d9f2"/><path d="M139 62h22l-11 32z" fill="#f4fcff"/>
+        <path d="M135 47l4 15 11-15 11 15 4-15z" fill="#fff"/>
+        <path class="faisca" d="M190 26q3 14 16 17-13 3-16 17-3-14-16-17 13-3 16-17z" fill="#fff"/>
+      </g>
+      <path d="M46 150h208l-10 26H56z" fill="#5e0b28"/>
+      <path d="M40 158q70 22 220 0v96q0 14-14 14H54q-14 0-14-14z" fill="#c21f4b"/>
+      <path d="M200 166q36-3 60-8v96q0 14-14 14h-46z" fill="#97163a"/>
+      <g class="tampa-fechada">
+        <path d="M40 164v-50q0-50 50-50h120q50 0 50 50v50z" fill="#d92c58"/>
+        <path d="M200 64h10q50 0 50 50v50h-60z" fill="#ad1b44"/>
+        <path d="M56 116q0-36 36-36h60" fill="none" stroke="#ff8ba4" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 162h220" stroke="#6d0d2e" stroke-width="5"/>
+        <path d="M150 186c-20-15-25-22-25-31a12.500 12.500 0 0 1 25-4 12.500 12.500 0 0 1 25 4c0 9-5 16-25 31z" fill="#f5c669"/>
+      </g>
+    </svg>
+  </button>
+
+  <div class="musica" id="musica"><div id="player"></div></div>
+
+  <div class="respostas" id="respostas">
+    <button id="sim">Sim</button>
+    <span class="vaga"><button id="nao">Não</button></span>
+  </div>
+  <p class="provoca" id="provoca" aria-live="polite"></p>
+</main>
+
+<audio id="audio" src="musica.mp3" preload="auto" loop></audio>
+<script src="app.js"></script>
+</body>
+</html>

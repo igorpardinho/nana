@@ -1,0 +1,64 @@
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#35103c;color:#fff;font:17px/1.5 Figtree,system-ui,sans-serif;touch-action:manipulation}
+.cena{position:fixed;inset:0;width:100%;height:100%}
+.noite,.estrelas{opacity:0;transition:opacity 2.5s}
+.sol{transition:transform 3s ease-in}
+.brilho{transition:opacity 1s}
+body:not([data-fase=caixa]) .brilho{opacity:.18}
+
+main{position:relative;height:100%;height:100dvh;padding:clamp(20px,5vh,56px) 20px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;text-align:center}
+h1{font:400 clamp(40px,9vw,76px)/1.05 Playball,"Brush Script MT",cursive;margin:0 0 12px;text-wrap:balance;text-shadow:0 2px 14px #35103c99}
+p{margin:0 auto;max-width:34ch;text-wrap:balance;text-shadow:0 1px 8px #35103ccc}
+
+button{font:700 20px/1 Figtree,system-ui,sans-serif;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.caixinha{background:none;padding:0;width:min(290px,66vw,40vh);border-radius:24px}
+.caixinha svg{display:block;width:100%;overflow:visible}
+.tampa-aberta,.anel{opacity:0}
+.anel{transform:translateY(60px);transition:transform .9s .15s cubic-bezier(.2,1.4,.4,1),opacity .3s .15s}
+.tampa-fechada{transition:transform .5s,opacity .4s}
+.faisca{transform-box:fill-box;transform-origin:center;animation:piscar 1.8s infinite}
+[data-fase=caixa] .caixinha{animation:balanco 2.6s infinite}
+
+.respostas{display:flex;justify-content:center;gap:28px;height:60px}
+#sim,#nao{width:128px;height:58px;border-radius:29px;touch-action:none}
+#sim{background:#ffd27a;color:#4a1030;box-shadow:0 5px 0 #a34a3c;transition:transform .3s;z-index:1}
+#nao{background:#fff;color:#7a2048;box-shadow:0 5px 0 #a4638a}
+.vaga{width:128px;height:58px}
+#nao.fugindo{position:fixed;z-index:5;transition:left .22s ease-out,top .22s ease-out}
+.provoca{min-height:3em;font-weight:600}
+.musica{display:none;width:min(560px,100%);aspect-ratio:16/9;max-height:42vh}
+.musica iframe{width:100%;height:100%;border:0;border-radius:14px;display:block}
+
+[data-fase=caixa] :is(.respostas,.provoca){visibility:hidden}
+:is([data-fase=pergunta],[data-fase=sim]) .tampa-fechada{opacity:0;transform:translateY(-50px)}
+:is([data-fase=pergunta],[data-fase=sim]) .tampa-aberta{opacity:1}
+:is([data-fase=pergunta],[data-fase=sim]) .anel{opacity:1;transform:none}
+[data-fase=pergunta] .caixinha{pointer-events:none}
+[data-fase=sim] :is(.noite,.estrelas){opacity:1}
+[data-fase=sim] .sol{transform:translateY(240px)}
+[data-fase=sim] .respostas{display:none}
+[data-fase=sim] .caixinha{pointer-events:none}
+/* O player já fica carregado, invisível, para a música começar no clique. */
+body:not([data-fase=sim]) .musica{display:block;position:fixed;left:0;bottom:0;width:320px;height:200px;opacity:0;pointer-events:none;visibility:hidden}
+[data-fase=sim].youtube .musica{display:block}
+[data-fase=sim].youtube .caixinha{width:min(170px,40vw,22vh)}
+
+.petalas{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.petalas svg{position:absolute;top:-50px;animation:cair linear infinite}
+
+@keyframes balanco{0%,70%,100%{transform:none}76%,88%{transform:rotate(-4deg)}82%,94%{transform:rotate(4deg)}}
+@keyframes piscar{0%,100%{transform:scale(.3)}50%{transform:scale(1)}}
+@keyframes cair{to{transform:translate(var(--x),calc(100vh + 100px)) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.petalas{display:none}}
+/* Celular deitado */
+@media(max-height:480px) and (orientation:landscape){
+  main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;align-content:center;justify-items:center;align-items:center;gap:8px 24px;padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left))}
+  h1{font-size:40px;margin-bottom:6px}
+  .caixinha{grid-column:2;grid-row:1/4;width:min(260px,64vh)}
+  header,.respostas,.provoca{grid-column:1}
+  .provoca{min-height:1.5em}
+  [data-fase=sim].youtube .caixinha{display:none}
+  [data-fase=sim].youtube .musica{grid-column:2;grid-row:1/4;max-height:80vh}
+}
