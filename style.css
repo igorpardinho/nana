@@ -1,64 +1,58 @@
+:root{--rosa:#f3a3b5;--vinho:#8f0a2d;--tinta:#4a0519;--palido:#ffd9df}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;overflow:hidden;background:#35103c;color:#fff;font:17px/1.5 Figtree,system-ui,sans-serif;touch-action:manipulation}
-.cena{position:fixed;inset:0;width:100%;height:100%}
-.noite,.estrelas{opacity:0;transition:opacity 2.5s}
-.sol{transition:transform 3s ease-in}
-.brilho{transition:opacity 1s}
-body:not([data-fase=caixa]) .brilho{opacity:.18}
+body{margin:0;overflow:hidden;background:var(--rosa);color:var(--tinta);font:500 17px/1.35 "Familjen Grotesk",system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#tela{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+[hidden]{display:none!important}
 
-main{position:relative;height:100%;height:100dvh;padding:clamp(20px,5vh,56px) 20px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;text-align:center}
-h1{font:400 clamp(40px,9vw,76px)/1.05 Playball,"Brush Script MT",cursive;margin:0 0 12px;text-wrap:balance;text-shadow:0 2px 14px #35103c99}
-p{margin:0 auto;max-width:34ch;text-wrap:balance;text-shadow:0 1px 8px #35103ccc}
+main{height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto auto;
+  padding:max(28px,env(safe-area-inset-top)) 24px max(20px,env(safe-area-inset-bottom))}
+#palco{position:relative}
+#fala{position:relative;min-height:148px;max-width:23em;padding-right:96px;transition:opacity .25s,color 1s}
+#fala.troca{opacity:0}
+#escrito{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#legenda{margin:0;font-size:clamp(23px,6.200vw,32px);line-height:1.16;letter-spacing:-.015em;text-wrap:pretty}
+#nota{margin:10px 0 0}
+#nota a{color:inherit;font-weight:700;text-underline-offset:4px}
+#acoes{height:104px;display:flex;justify-content:space-between;align-items:flex-start}
+#vaga{width:112px;height:60px;margin-left:auto}
 
-button{font:700 20px/1 Figtree,system-ui,sans-serif;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.caixinha{background:none;padding:0;width:min(290px,66vw,40vh);border-radius:24px}
-.caixinha svg{display:block;width:100%;overflow:visible}
-.tampa-aberta,.anel{opacity:0}
-.anel{transform:translateY(60px);transition:transform .9s .15s cubic-bezier(.2,1.4,.4,1),opacity .3s .15s}
-.tampa-fechada{transition:transform .5s,opacity .4s}
-.faisca{transform-box:fill-box;transform-origin:center;animation:piscar 1.8s infinite}
-[data-fase=caixa] .caixinha{animation:balanco 2.6s infinite}
+button{font:700 22px/1 "Familjen Grotesk",system-ui,sans-serif;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}
+/* Etiqueta de pano, costurada no fundo */
+#sim{position:relative;z-index:4;width:132px;height:64px;margin-top:14px;background:var(--vinho);color:var(--palido);outline:2px dashed #ffd9df99;outline-offset:-8px;transition:translate .15s,opacity .3s}
+#sim:active{translate:0 2px}
+#sim:focus-visible{outline:3px solid #fff}
+body:not(.pergunta) #sim{visibility:hidden}
 
-.respostas{display:flex;justify-content:center;gap:28px;height:60px}
-#sim,#nao{width:128px;height:58px;border-radius:29px;touch-action:none}
-#sim{background:#ffd27a;color:#4a1030;box-shadow:0 5px 0 #a34a3c;transition:transform .3s;z-index:1}
-#nao{background:#fff;color:#7a2048;box-shadow:0 5px 0 #a4638a}
-.vaga{width:128px;height:58px}
-#nao.fugindo{position:fixed;z-index:5;transition:left .22s ease-out,top .22s ease-out}
-.provoca{min-height:3em;font-weight:600}
-.musica{display:none;width:min(560px,100%);aspect-ratio:16/9;max-height:42vh}
-.musica iframe{width:100%;height:100%;border:0;border-radius:14px;display:block}
+/* O que fica pendurado na ponta do fio */
+.peso{position:fixed;left:0;top:0;z-index:3;transform-origin:50% 0;will-change:transform}
+#ponta{width:88px;height:88px;background:none;color:var(--tinta);cursor:grab;padding:0}
+#ponta:active{cursor:grabbing}
+#ponta::before{content:"";position:absolute;left:31px;top:-6px;width:26px;height:44px;border-radius:13px 13px 3px 3px;
+  background:repeating-linear-gradient(90deg,#8f0a2d 0 3px,#b32a4a 3px 5px);clip-path:polygon(0 0,100% 0,100% 28%,82% 34%,100% 100%,0 100%,18% 34%,0 28%)}
+#ponta span{position:absolute;inset:44px 0 auto;font-size:18px}
+#nao{width:112px;height:66px;padding:12px 0 0;background:#fff;color:var(--tinta);clip-path:polygon(16% 0,84% 0,100% 30%,100% 100%,0 100%,0 30%)}
+#nao::before{content:"";position:absolute;left:51px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--vinho)}
+.peso:focus-visible{outline:3px solid var(--tinta);outline-offset:-4px}
 
-[data-fase=caixa] :is(.respostas,.provoca){visibility:hidden}
-:is([data-fase=pergunta],[data-fase=sim]) .tampa-fechada{opacity:0;transform:translateY(-50px)}
-:is([data-fase=pergunta],[data-fase=sim]) .tampa-aberta{opacity:1}
-:is([data-fase=pergunta],[data-fase=sim]) .anel{opacity:1;transform:none}
-[data-fase=pergunta] .caixinha{pointer-events:none}
-[data-fase=sim] :is(.noite,.estrelas){opacity:1}
-[data-fase=sim] .sol{transform:translateY(240px)}
-[data-fase=sim] .respostas{display:none}
-[data-fase=sim] .caixinha{pointer-events:none}
-/* O player já fica carregado, invisível, para a música começar no clique. */
-body:not([data-fase=sim]) .musica{display:block;position:fixed;left:0;bottom:0;width:320px;height:200px;opacity:0;pointer-events:none;visibility:hidden}
-[data-fase=sim].youtube .musica{display:block}
-[data-fase=sim].youtube .caixinha{width:min(170px,40vw,22vh)}
+#musica{position:fixed;left:0;bottom:0;width:320px;height:200px;visibility:hidden;pointer-events:none}
+#musica iframe{width:100%;height:100%;border:0;display:block}
+body.vinho{background:var(--vinho)}
+body.vinho #fala{color:var(--palido)}
+body.fim #acoes{display:none}
+body.fim #fala{padding:20px 0 0;min-height:0}
+body.fim.youtube #musica{position:relative;visibility:visible;pointer-events:auto;width:100%;height:auto;aspect-ratio:16/9;max-height:36vh}
+body.fim.youtube main{grid-template-rows:minmax(0,1fr) auto auto}
 
-.petalas{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
-.petalas svg{position:absolute;top:-50px;animation:cair linear infinite}
-
-@keyframes balanco{0%,70%,100%{transform:none}76%,88%{transform:rotate(-4deg)}82%,94%{transform:rotate(4deg)}}
-@keyframes piscar{0%,100%{transform:scale(.3)}50%{transform:scale(1)}}
-@keyframes cair{to{transform:translate(var(--x),calc(100vh + 100px)) rotate(var(--r))}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.petalas{display:none}}
-/* Celular deitado */
-@media(max-height:480px) and (orientation:landscape){
-  main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;align-content:center;justify-items:center;align-items:center;gap:8px 24px;padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left))}
-  h1{font-size:40px;margin-bottom:6px}
-  .caixinha{grid-column:2;grid-row:1/4;width:min(260px,64vh)}
-  header,.respostas,.provoca{grid-column:1}
-  .provoca{min-height:1.5em}
-  [data-fase=sim].youtube .caixinha{display:none}
-  [data-fase=sim].youtube .musica{grid-column:2;grid-row:1/4;max-height:80vh}
+/* Telas largas e celular deitado: desenho à esquerda, texto à direita */
+@media(min-aspect-ratio:1/1){
+  main,body.fim.youtube main{grid-template-columns:minmax(0,1.700fr) minmax(280px,1fr);grid-template-rows:minmax(0,1fr) auto auto;column-gap:5vw;padding-inline:max(5vw,env(safe-area-inset-left)) max(5vw,env(safe-area-inset-right));padding-block:clamp(18px,6vh,64px)}
+  #palco{grid-row:1/4}
+  #fala,#acoes,body.fim.youtube #musica{grid-column:2}
+  #acoes{grid-row:2}
+  #fala{grid-row:3;min-height:min(190px,40vh);padding-right:0}
+  #legenda{font-size:clamp(21px,2.700vw,38px)}
+  body.fim.youtube #musica{grid-row:1;align-self:end;max-height:46vh}
 }
+@media(max-height:480px){#acoes{height:92px}#legenda{font-size:21px}#nota{margin-top:6px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
